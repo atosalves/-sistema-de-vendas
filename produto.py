@@ -21,3 +21,11 @@ def criar_tabela():
     conexao.commit()
     conexao.close()
 
+def criar_produto(nome, preco, categoria, estoque):
+        conexao = conectar()
+        cursor = conexao.cursor()
+
+        cursor.execute("INSERT INTO produtos (nome, preco, categoria, estoque) VALUES (?, ?, ?, ?)", (nome, preco, categoria, estoque))
+
+        conexao.commit()
+        conexao.close()
