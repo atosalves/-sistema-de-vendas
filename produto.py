@@ -51,3 +51,12 @@ def buscar_por_categoria(categoria):
         conexao.close()
 
         return produtos
+
+def atualizar_estoque(id, estoque):
+        conexao = conectar()
+        cursor = conexao.cursor()
+
+        cursor.execute("UPDATE produtos SET estoque = ? WHERE id = ?", (estoque, id))
+
+        conexao.commit()
+        conexao.close()
