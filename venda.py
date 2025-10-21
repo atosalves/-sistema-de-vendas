@@ -28,10 +28,21 @@ def criar_venda(produto_id, quantidade):
         cursor = conexao.cursor()
 
         preco = buscar_produto_por_id(produto_id)["preco"]
-
         valor_total = preco * quantidade
 
         cursor.execute("INSERT INTO vendas (valor_total, quantidade, produto_id) VALUES (?, ?, ?)", (valor_total, quantidade, produto_id))
 
         conexao.commit()
         conexao.close()
+
+        
+def buscar_todos_vendas():
+        conexao = conectar()
+        cursor = conexao.cursor()
+
+        cursor.execute("SELECT * FROM vendas")
+        vendas = cursor.fetchall()
+
+        conexao.close()
+
+        return vendas
