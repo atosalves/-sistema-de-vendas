@@ -17,9 +17,9 @@ ATUALIZAR_ESTOQUE = "UPDATE produtos SET estoque = ? WHERE id = ?"
 BUSCAR_PRODUTO_POR_ID = "SELECT * FROM produtos WHERE id = ?"
 
 def conectar():
-    return sqlite3.connect("database/database.db")
+    return sqlite3.connect("database.db")
 
-def criar_tabela():
+def criar_tabela_produtos():
     conexao = conectar()
 
     cursor = conexao.cursor()
