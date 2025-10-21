@@ -1,0 +1,23 @@
+import sqlite3
+
+def conectar():
+    return sqlite3.connect("database/database.db")
+
+def criar_tabela():
+    conexao = conectar()
+
+    cursor = conexao.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS produtos (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                nome TEXT UNIQUE NOT NULL,
+                preco REAL NOT NULL,
+                categoria TEXT NOT NULL,
+                estoque INTEGER DEFAULT 0 CHECK(estoque >= 0),
+                created_at DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+    conexao.commit()
+    conexao.close()
+
