@@ -29,3 +29,15 @@ def criar_produto(nome, preco, categoria, estoque):
 
         conexao.commit()
         conexao.close()
+
+def buscar_todos_produtos():
+        conexao = conectar()
+        cursor = conexao.cursor()
+
+        cursor.execute("SELECT * FROM produtos")
+        produtos = cursor.fetchall()
+
+        conexao.close()
+
+        return produtos
+
