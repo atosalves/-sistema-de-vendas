@@ -13,7 +13,7 @@ def criar_tabela():
                 nome TEXT UNIQUE NOT NULL,
                 preco REAL NOT NULL,
                 categoria TEXT NOT NULL,
-                estoque INTEGER DEFAULT 0 CHECK(estoque >= 0),
+                estoque INTEGER NOT NULL,
                 created_at DEFAULT CURRENT_TIMESTAMP
         )
     """)
@@ -21,14 +21,33 @@ def criar_tabela():
     conexao.commit()
     conexao.close()
 
-def criar_produto(nome, preco, categoria, estoque):
-        conexao = conectar()
-        cursor = conexao.cursor()
+def criar_produto(nome: str, preco: float, categoria: str, estoque: int):
+        if not nome:
+                print("nome inválido")
+                return 
+        if preco < 0:
+                print("valor inválido")
+                return
+        if not categoria:
+                print("categoria inválida")
+                return 
+        if estoque < 0:
+                print("estoque inválido")
+                return
 
-        cursor.execute("INSERT INTO produtos (nome, preco, categoria, estoque) VALUES (?, ?, ?, ?)", (nome, preco, categoria, estoque))
+        try:
+                conexao = conectar()
+                cursor = conexao.cursor()
 
-        conexao.commit()
-        conexao.close()
+                cursor.execute("INSERT INTO produtos (nome, preco, categoria, estoque) VALUES (?, ?, ?, ?)", (nome, preco, categoria, estoque))
+                id = cursor.lastrowid
+
+                conexao.commit()
+                conexao.close()
+
+                print(f"produto criado com sucesso, id: {id}")
+        except:
+                print("não foi possível criar o produto")
 
 def buscar_todos_produtos():
         conexao = conectar()
@@ -41,7 +60,11 @@ def buscar_todos_produtos():
 
         return produtos
 
-def buscar_por_categoria(categoria):
+def buscar_por_categoria(categoria: str):
+        if not categoria:
+                print("categoria inválida")
+                return
+
         conexao = conectar()
         cursor = conexao.cursor()
 
@@ -52,11 +75,37 @@ def buscar_por_categoria(categoria):
 
         return produtos
 
-def atualizar_estoque(id, estoque):
+def atualizar_estoque(id: int, estoque: int):
+        if estoque < 0:
+                print("estoque inválido")
+                return
+
+        try:
+                conexao = conectar()
+                cursor = conexao.cursor()
+
+                cursor.execute("UPDATE produtos SET estoque = ? WHERE id = ?", (estoque, id))
+
+                conexao.commit()
+                conexao.close()
+
+                print("estoque do produto atualizado com sucesso")
+        except:
+                print("não foi possível atualizar o estoque do produto")
+
+def buscar_produto_por_id(id: int):
         conexao = conectar()
+        conexao.row_factory = sqlite3.Row
+
         cursor = conexao.cursor()
 
-        cursor.execute("UPDATE produtos SET estoque = ? WHERE id = ?", (estoque, id))
-
-        conexao.commit()
+        cursor.execute("SELECT * FROM produtos WHERE id = ?", (id,))
+        produtos = cursor.fetchall()
+                
         conexao.close()
+
+        if len(produtos) == 0:
+                print("produto não encontrado")
+                return
+
+        return produtos[0]
