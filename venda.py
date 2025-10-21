@@ -1,5 +1,7 @@
 import sqlite3
 
+from produto import buscar_produto_por_id
+
 def conectar():
     return sqlite3.connect("database/database.db")
 
@@ -21,3 +23,15 @@ def criar_tabela():
     conexao.commit()
     conexao.close()
 
+def criar_venda(produto_id, quantidade):
+        conexao = conectar()
+        cursor = conexao.cursor()
+
+        preco = buscar_produto_por_id(produto_id)["preco"]
+
+        valor_total = preco * quantidade
+
+        cursor.execute("INSERT INTO vendas (valor_total, quantidade, produto_id) VALUES (?, ?, ?)", (valor_total, quantidade, produto_id))
+
+        conexao.commit()
+        conexao.close()
