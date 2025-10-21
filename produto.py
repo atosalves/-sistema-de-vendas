@@ -41,3 +41,13 @@ def buscar_todos_produtos():
 
         return produtos
 
+def buscar_por_categoria(categoria):
+        conexao = conectar()
+        cursor = conexao.cursor()
+
+        cursor.execute("SELECT * FROM produtos WHERE categoria = ?", (categoria,))
+        produtos = cursor.fetchall()
+
+        conexao.close()
+
+        return produtos
