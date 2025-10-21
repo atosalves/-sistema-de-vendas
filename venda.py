@@ -46,3 +46,14 @@ def buscar_todos_vendas():
         conexao.close()
 
         return vendas
+
+def buscar_vendas_entre(data_inicio, data_final):
+        conexao = conectar()
+        cursor = conexao.cursor()
+
+        cursor.execute("SELECT * FROM vendas WHERE data_venda BETWEEN ? AND ?", (data_inicio, data_final))
+        produtos = cursor.fetchall()
+
+        conexao.close()
+
+        return produtos
