@@ -95,5 +95,3 @@ def buscar_produtos_estoque_critico():
     conexao.close()
     return produtos
 
-for i in buscar_produtos_estoque_critico():
-       print(i)
