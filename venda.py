@@ -18,9 +18,9 @@ BUSCAR_TODOS_VENDAS = "SELECT * FROM vendas"
 BUSCAR_VENDAS_ENTRE = "SELECT * FROM vendas WHERE data_venda BETWEEN ? AND ?"
 
 def conectar():
-    return sqlite3.connect("database/database.db")
+    return sqlite3.connect("database.db")
 
-def criar_tabela():
+def criar_tabela_vendas():
         conexao = conectar()
 
         cursor = conexao.cursor()
